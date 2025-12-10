@@ -21,6 +21,8 @@ services:
     volumes:
       # 如果需要持久化配置或数据，可以添加相应的卷挂载，目前是在构建镜像时就copy过去的
       - ./server/manifest/config/config.yaml:/app/manifest/config/config.yaml
+      # 挂载前端静态文件目录
+      - ./server/static/fe:/app/static/fe
     depends_on:
       mysql:
         condition: service_healthy
